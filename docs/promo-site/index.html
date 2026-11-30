@@ -1,0 +1,422 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>ScootMeal</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Inter:wght@400;500;600&display=swap">
+<style id="site-style">
+/* Layout: one long story, banded like a canteen counter. Turmeric hero with a pickup-buzzer phone, light bands, one ink band for the solution. Editors get an in-place text editor. */
+:root {
+  --turmeric: #F5A623;
+  --turmeric-ink: #15130F;
+  --chili: #E8483A;
+  --chili-text: #B83325;
+  --herb: #2F6F4E;
+  --bg: #FFF8EE;
+  --bg-2: #F6EBDA;
+  --surface: #FFFFFF;
+  --line: #EADCC6;
+  --fg: #15130F;
+  --body: #4A3F38;
+  --soft: #6E5F55;
+  --band: #15130F;
+  --band-fg: #FFF8EE;
+  --band-soft: #D8CCBB;
+  --edit: #2563EB;
+  --display: 'Poppins', 'Segoe UI', Arial, sans-serif;
+  --text: 'Inter', 'Segoe UI', Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --chili: #F26B5E; --chili-text: #FF8A7D; --herb: #6FBF94;
+    --bg: #17140F; --bg-2: #1F1B15; --surface: #26211A; --line: #3A3229;
+    --fg: #FFF4E4; --body: #DDD0BE; --soft: #B5A794;
+    --band: #0E0C09; --band-fg: #FFF4E4; --band-soft: #CFC2AF; --edit: #7AA2FF;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --chili: #F26B5E; --chili-text: #FF8A7D; --herb: #6FBF94;
+  --bg: #17140F; --bg-2: #1F1B15; --surface: #26211A; --line: #3A3229;
+  --fg: #FFF4E4; --body: #DDD0BE; --soft: #B5A794;
+  --band: #0E0C09; --band-fg: #FFF4E4; --band-soft: #CFC2AF; --edit: #7AA2FF;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { background: var(--bg); color: var(--body); font-family: var(--text); font-size: 17px; line-height: 1.6; }
+h1, h2, h3 { font-family: var(--display); color: var(--fg); margin: 0; text-wrap: balance; line-height: 1.1; }
+h2 { font-size: clamp(30px, 4.6vw, 52px); font-weight: 800; letter-spacing: -0.02em; }
+h3 { font-size: 20px; font-weight: 700; line-height: 1.25; }
+p { margin: 0; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--chili); outline-offset: 3px; border-radius: 6px; }
+
+.wrap { max-width: 1120px; margin: 0 auto; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
+.band { padding-block: clamp(64px, 10vw, 112px); }
+.band.alt { background: var(--bg-2); }
+.eyebrow { font-size: 13px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--chili-text); margin-bottom: 14px; }
+.lead { font-size: clamp(18px, 2vw, 21px); max-width: 62ch; margin-top: 18px; }
+
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--turmeric); }
+.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 9; background: var(--turmeric); border-bottom: 1px solid rgba(21,19,15,0.12); }
+.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 10px; }
+.brand { font-family: var(--display); font-weight: 800; font-size: 20px; color: var(--turmeric-ink); text-decoration: none; letter-spacing: -0.01em; }
+.brand span { color: #FFFFFF; }
+.top nav { display: flex; gap: 22px; flex-wrap: wrap; }
+.top nav a { color: var(--turmeric-ink); text-decoration: none; font-weight: 600; font-size: 15px; }
+.top nav a:hover { text-decoration: underline; }
+@media (max-width: 720px) { .top nav { display: none; } }
+
+.hero { background: var(--turmeric); color: var(--turmeric-ink); margin-top: calc(-1 * env(safe-area-inset-top, 0px)); padding-top: calc(env(safe-area-inset-top, 0px) + 40px); padding-bottom: 72px; overflow: hidden; }
+.hero-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 48px; align-items: center; }
+.hero-grid > div { min-width: 0; }
+.hero img.logo { width: min(520px, 100%); height: auto; display: block; margin-left: -12px; }
+.hero h1 { font-size: clamp(36px, 5.4vw, 64px); font-weight: 800; letter-spacing: -0.025em; color: var(--turmeric-ink); margin-top: 8px; }
+.hero p.sub { font-size: clamp(18px, 2vw, 21px); color: #3B2A08; margin-top: 18px; max-width: 46ch; }
+.ctas { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px; }
+.btn { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 22px; border-radius: 999px; font-weight: 600; text-decoration: none; font-size: 16px; border: 0; cursor: pointer; font-family: var(--text); }
+.btn.dark { background: var(--turmeric-ink); color: #FFF8EE; }
+.btn.ghost { border: 2px solid var(--turmeric-ink); color: var(--turmeric-ink); background: transparent; }
+.btn.dark:hover { background: #2B2620; }
+.btn.ghost:hover { background: rgba(21,19,15,0.08); }
+@media (max-width: 860px) { .hero-grid { grid-template-columns: 1fr; } .phone-col { justify-self: center; } }
+
+.phone { width: 280px; max-width: 100%; aspect-ratio: 9 / 18.5; background: #15130F; border-radius: 44px; padding: 12px; box-shadow: 0 30px 60px rgba(60,30,0,0.28); transform: rotate(3deg); }
+.screen { height: 100%; border-radius: 34px; background: #2F6F4E; color: #FFFFFF; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 26px 18px; gap: 10px; overflow: hidden; }
+.screen .bell { width: 74px; height: 74px; border-radius: 50%; background: #FFFFFF; display: grid; place-items: center; position: relative; }
+.screen .bell::after { content: ""; position: absolute; inset: -10px; border-radius: 50%; border: 3px solid rgba(255,255,255,0.55); animation: ring 1.6s ease-out infinite; }
+@keyframes ring { from { transform: scale(0.85); opacity: 1; } to { transform: scale(1.45); opacity: 0; } }
+@keyframes buzz { 0%, 100% { transform: rotate(0); } 20% { transform: rotate(-12deg); } 40% { transform: rotate(10deg); } 60% { transform: rotate(-6deg); } 80% { transform: rotate(4deg); } }
+.screen .bell svg { animation: buzz 1.6s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .screen .bell::after, .screen .bell svg { animation: none; } }
+.screen .ready { font-family: var(--display); font-weight: 700; font-size: 21px; }
+.screen .label { font-size: 12px; opacity: 0.85; }
+.screen .num { font-family: var(--display); font-weight: 800; font-size: 34px; line-height: 1; }
+.screen .stall { font-weight: 600; font-size: 14px; }
+.screen .where { font-size: 13px; color: #FFC24D; }
+.screen .collect { margin-top: 8px; width: 100%; border-radius: 999px; background: #FFFFFF; color: #15130F; font-weight: 600; font-size: 15px; padding: 11px 0; }
+.screen .hint { font-size: 11px; opacity: 0.8; }
+
+.timeline { margin-top: 44px; display: grid; border-left: 3px solid var(--line); }
+.moment { display: grid; grid-template-columns: 110px 1fr; gap: 24px; padding: 18px 0 18px 26px; position: relative; }
+.moment > * { min-width: 0; }
+.moment::before { content: ""; position: absolute; left: -9px; top: 26px; width: 15px; height: 15px; border-radius: 50%; background: var(--bg); border: 3px solid var(--line); }
+.moment.bad::before { border-color: var(--chili); }
+.moment .t { font-family: var(--display); font-weight: 700; font-size: 22px; color: var(--fg); font-variant-numeric: tabular-nums; }
+.moment p { font-size: 18px; max-width: 58ch; }
+@media (max-width: 560px) { .moment { grid-template-columns: 1fr; gap: 4px; } }
+.aside-note { margin-top: 36px; padding: 22px 26px; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; max-width: 760px; }
+.aside-note h3 { margin-bottom: 6px; }
+
+.solution { background: var(--band); color: var(--band-soft); }
+.solution h2 { color: var(--band-fg); max-width: 18ch; }
+.solution .eyebrow { color: var(--turmeric); }
+.solution .lead { color: var(--band-soft); }
+.apps { margin-top: 44px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.app { border: 1px solid #3A3229; border-radius: 18px; padding: 20px 22px; background: #1F1B15; }
+.app h3 { color: var(--band-fg); font-size: 18px; }
+.app p { font-size: 15px; margin-top: 4px; color: var(--band-soft); }
+@media (max-width: 760px) { .apps { grid-template-columns: 1fr; } }
+
+.steps { margin-top: 44px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.step { background: var(--surface); border: 1px solid var(--line); border-radius: 22px; padding: 26px 24px 28px; display: flex; flex-direction: column; gap: 10px; }
+.step .n { font-family: var(--display); font-weight: 800; font-size: 44px; line-height: 1; color: var(--chili); }
+.step p { font-size: 16px; }
+.step .tag { align-self: flex-start; font-size: 13px; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: var(--bg-2); color: var(--fg); }
+@media (max-width: 860px) { .steps { grid-template-columns: 1fr; } }
+
+.ways { margin-top: 44px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.way { background: var(--surface); border: 1px solid var(--line); border-radius: 22px; padding: 26px 24px 28px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.way-ic { width: 52px; height: 52px; border-radius: 14px; display: grid; place-items: center; background: var(--turmeric); color: #15130F; }
+.way h3 { font-size: 22px; }
+.way ul { margin: 0; padding-left: 20px; display: grid; gap: 8px; }
+.way li { font-size: 16px; line-height: 1.5; }
+.way li::marker { color: var(--chili); }
+@media (max-width: 860px) { .ways { grid-template-columns: 1fr; } }
+
+.feat-cols { margin-top: 44px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px; }
+.feat-cols .col { font-size: 15px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--soft); font-family: var(--text); font-weight: 600; margin-bottom: 14px; }
+.feat { display: grid; grid-template-columns: 44px 1fr; gap: 14px; padding: 16px 0; border-top: 1px solid var(--line); }
+.feat > div { min-width: 0; }
+.feat:last-child { border-bottom: 1px solid var(--line); }
+.feat .ic { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; background: var(--bg-2); color: var(--chili); }
+.feat h3 { font-size: 17px; }
+.feat p { font-size: 15px; margin-top: 2px; }
+@media (max-width: 760px) { .feat-cols { grid-template-columns: 1fr; } }
+
+.team { margin-top: 44px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; }
+.person { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 22px 18px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.avatar { width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; font-family: var(--display); font-weight: 700; font-size: 18px; color: #15130F; }
+.person h3 { font-size: 18px; }
+.person p { font-size: 14px; line-height: 1.5; }
+.credits { margin-top: 28px; font-size: 15px; color: var(--soft); }
+@media (max-width: 980px) { .team { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 480px) { .team { grid-template-columns: 1fr; } }
+
+.demo { background: var(--turmeric); color: var(--turmeric-ink); }
+.demo h2 { color: var(--turmeric-ink); }
+.demo .eyebrow { color: #7A2A1F; }
+.demo .lead { color: #3B2A08; }
+.demo-row { display: flex; gap: 32px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+.demo-row > div { min-width: 0; }
+.soon { font-size: 15px; color: #3B2A08; margin-top: 10px; }
+
+footer { background: var(--band); color: var(--band-soft); padding-block: 32px; font-size: 14px; }
+footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+
+@keyframes up { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.hero .reveal { animation: up 600ms cubic-bezier(.2,.7,.2,1) both; }
+.hero .reveal.d1 { animation-delay: 80ms; } .hero .reveal.d2 { animation-delay: 160ms; } .hero .reveal.d3 { animation-delay: 240ms; }
+@media (prefers-reduced-motion: reduce) { .hero .reveal { animation: none; } }
+
+/* in-place editor, shown only to people who can edit this page */
+.edit-fab { position: fixed; right: max(16px, calc(env(safe-area-inset-right, 0px) + 16px)); bottom: calc(env(safe-area-inset-bottom, 0px) + 16px); z-index: 20; background: var(--edit); color: #FFFFFF; box-shadow: 0 8px 24px rgba(0,0,0,0.25); }
+.edit-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 21; background: var(--surface); border-top: 2px solid var(--edit); box-shadow: 0 -8px 24px rgba(0,0,0,0.18); padding-bottom: env(safe-area-inset-bottom, 0px); }
+.edit-bar .wrap { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; padding-block: 12px; }
+.edit-bar .hint { font-size: 14px; color: var(--body); flex: 1 1 260px; min-width: 0; }
+.edit-bar label { font-size: 14px; font-weight: 600; color: var(--fg); display: flex; gap: 8px; align-items: center; flex: 1 1 320px; min-width: 0; }
+.edit-bar input { flex: 1; min-width: 0; font: inherit; font-weight: 400; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: var(--fg); }
+.edit-bar .save { background: var(--edit); color: #FFFFFF; }
+.edit-bar .cancel { background: var(--bg-2); color: var(--fg); }
+.edit-msg { font-size: 14px; color: var(--chili-text); flex-basis: 100%; }
+.editing [data-k] { outline: 2px dashed color-mix(in srgb, var(--edit) 55%, transparent); outline-offset: 3px; border-radius: 4px; cursor: text; }
+.editing [data-k]:focus { outline: 2px solid var(--edit); }
+.editing main { padding-bottom: 140px; }
+</style>
+
+<div id="app"></div>
+
+<script type="application/json" id="site-content">{"demoUrl":"","hero":{"title":"One food ordering platform for dine-in, takeaway and delivery.","sub":"ScootMeal is a food ordering app for campus stalls and local restaurants. Nobody pays for food that can’t be made, and your phone buzzes when lunch is ready.","cta1":"See the demo","cta2":"Read the story"},"problem":{"eyebrow":"The problem","title":"A lunch break is short. Canteen queues aren’t.","lead":"Here’s a normal day for a lot of students on campus.","moments":[{"time":"12:40","text":"Class ends. You have about fifty minutes to eat and get back.","bad":false},{"time":"12:45","text":"Three stalls, three queues. There’s no way to tell which one is quick, so you guess.","bad":false},{"time":"12:58","text":"You ordered and paid in an app, but the stall has run out of rice. Now you’re waiting for a refund instead of food.","bad":true},{"time":"13:10","text":"You find another stall. The food is ready before you know it and sits on the counter going cold.","bad":false},{"time":"13:30","text":"Back in class, still a bit hungry, and a few ringgit poorer than you meant to be.","bad":true}],"noteTitle":"The stall has a bad day too","noteText":"Behind the counter, the owner can’t see the rush coming. Cook too much and food goes to waste. Cook too little and students walk away."},"solution":{"eyebrow":"Our solution","title":"Ask the stall first. Pay after it says yes.","lead":"With ScootMeal you send an order request with no payment. The stall gets a full-screen alert and has ten minutes to confirm. You pay only once it does, so a request that is turned down or ignored costs you nothing.","apps":[{"title":"Customer app","text":"For students and diners, on iPhone, Android and the web."},{"title":"Merchant app","text":"For the stall, on a phone or tablet at the counter."},{"title":"Web admin","text":"For the platform team: approves new stalls and checks reviews."}]},"how":{"eyebrow":"How it works","title":"Three steps from hungry to fed","steps":[{"title":"Send your order","text":"Pick your dishes and choose dine-in, takeaway or delivery for each one. Add a voucher if you have one.","tag":"No payment yet"},{"title":"The stall says yes, then you pay","text":"The stall has ten minutes to confirm, and you can chat with them first. Then you pay in the app.","tag":"Turned down? Free"},{"title":"Collect when your phone buzzes","text":"Your screen turns green with your order number and buzzes until you tap Collected. Delivery orders show the rider on a map.","tag":"Like a restaurant pager"}]},"ways":{"eyebrow":"Dine-in, takeaway or delivery","title":"One order, three ways to eat","lead":"Every dish in your cart can go its own way. Eat one at the stall, take a drink back to class and send a meal home, all in one order with one payment.","cols":[{"title":"Dine-in","points":["Book a table for a date, time and party size.","Pre-order your food so it’s ready when you sit down. The stall approves each dish.","Hold the table with an optional RM 5 deposit.","The stall picks your table from its seating plan."]},{"title":"Takeaway","points":["Order ahead and skip the queue.","Tap “I’m 5 min away” so your food is hot when you get there.","Your phone buzzes like a pager the moment it’s ready."]},{"title":"Delivery","points":["Drop a pin on the map, or pick a saved or nearby address.","A flat RM 3.50 delivery fee, charged once per order.","Follow your rider: assigned, picked up, on the way, delivered.","Riders are simulated in this prototype."]}]},"features":{"eyebrow":"Features","title":"Built for a busy canteen","studentsLabel":"For students","stallsLabel":"For stalls","students":[{"title":"Live canteen map","text":"See which stalls are quiet, busy or closed before you walk over."},{"title":"Ready when you arrive","text":"Tap “I’m 5 min away” and the stall times your food so it’s hot when you get there."},{"title":"Diet and allergy labels","text":"Save your allergies once. Dishes that don’t fit get a red or amber label."},{"title":"Spending budget","text":"Set a weekly food budget and see what you’ve spent this week."},{"title":"Three languages and an AI helper","text":"Use the app in English, Bahasa Melayu or Chinese, and ask the assistant for a dish idea by text or voice."}],"stalls":[{"title":"Orders you can’t miss","text":"A full-screen alert with a sound and a ten-minute timer for every new request."},{"title":"Busy mode","text":"When the wait gets too long, customers are warned or new orders pause until it’s quieter."},{"title":"Last-hour deals","text":"Sell leftovers cheaper before closing, so less food ends up in the bin."},{"title":"Prep forecast and sales","text":"See how much of each dish to prep tomorrow, plus a month of sales at a glance."},{"title":"An assistant that asks first","text":"Ask about your sales by text or voice. It asks yes or no before it changes anything."}]},"team":{"eyebrow":"The team","title":"Five students, one codebase","lead":"We are Group 6 in COS40005 Computing Technology Project A. Each of us owns a part of the app.","people":[{"name":"Badrul","role":"Order flow, chat and calls, the web admin. Reviews and merges our code."},{"name":"Harris","role":"The AI assistants in both apps, by text and voice."},{"name":"Michael","role":"Backend for users and discovery, the database, sign-up and security."},{"name":"Nathan","role":"Customer app design, the design system and the special features."},{"name":"David","role":"Merchant backend: shop sign-up, menus, reservations, and the three languages."}],"credits":"Client: Mr Felix Ling, Quest Marketing · Supervisor: Dr Sim Kwan Hua"},"demo":{"eyebrow":"See it working","title":"Watch one order from start to finish","lead":"Order, confirm, pay, and the buzzer going off, in a couple of minutes. Payments in the demo are simulated, so no real money changes hands.","button":"Open the demo","soon":"Demo link coming soon. Find us at the poster session on Wednesday 2 December."},"footer":{"left":"ScootMeal","right":"FYP-A Group 6 · COS40005 · 2026"}}</script>
+
+<script id="site-main">
+(function () {
+  "use strict";
+  var state = JSON.parse(document.getElementById("site-content").textContent);
+  var AVATAR = ["#F5A623", "#F08A7F", "#8FC9A8", "#FFC24D", "#E9C9A0"];
+  var ICONS = {
+    pin: '<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/>',
+    clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+    shield: '<path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6l-8-3Z"/>',
+    wallet: '<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M16 15h2"/>',
+    chat: '<path d="M4 5h16v11H8l-4 4V5Z"/>',
+    bell: '<path d="M18 8a6 6 0 0 0-12 0c0 7-3 8-3 8h18s-3-1-3-8M10 20a2 2 0 0 0 4 0"/>',
+    warn: '<path d="M12 9v4M12 17h.01M10.3 3.9 2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/>',
+    tag: '<path d="M20 12 12 20 4 12V4h8l8 8Z"/><circle cx="8.5" cy="8.5" r="1.5"/>',
+    bars: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+    bulb: '<path d="M12 3a6 6 0 0 0-4 10.5V16h8v-2.5A6 6 0 0 0 12 3ZM9 20h6"/>'
+  };
+  var STUDENT_ICONS = ["pin", "clock", "shield", "wallet", "chat"];
+  var STALL_ICONS = ["bell", "warn", "tag", "bars", "bulb"];
+
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  // An editable piece of text: the tag, its class, and the path of its words in the state.
+  function t(tag, cls, path) {
+    return "<" + tag + (cls ? ' class="' + cls + '"' : "") + ' data-k="' + path + '">' + esc(get(path)) + "</" + tag + ">";
+  }
+  function get(path) {
+    return path.split(".").reduce(function (o, k) { return o == null ? "" : o[k]; }, state);
+  }
+  function set(path, value) {
+    var keys = path.split("."), o = state;
+    for (var i = 0; i < keys.length - 1; i++) o = o[keys[i]];
+    o[keys[keys.length - 1]] = value;
+  }
+  function icon(name) {
+    return '<span class="ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">' + ICONS[name] + "</svg></span>";
+  }
+  var WAY_PATHS = {
+    dine: '<path d="M7 3v8a2 2 0 0 0 2 2v8M5 3v5M9 3v5M17 3c-1.7 1-3 3.2-3 6v4h3v8"/>',
+    bag: '<path d="M5 8h14l-1 13H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>',
+    scooter: '<circle cx="6" cy="17" r="3"/><circle cx="18" cy="17" r="3"/><path d="M9 17h6l2-7h3M14 6h3l1 4M6 14l3-4h4"/>'
+  };
+  function wayIcon(name) {
+    return '<span class="way-ic" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + WAY_PATHS[name] + "</svg></span>";
+  }
+  function demoHref() {
+    var u = String(state.demoUrl || "").trim();
+    return /^https:\/\/[^\s]+$/.test(u) ? u : "";
+  }
+
+  function render() {
+    var s = state, href = demoHref();
+    var moments = s.problem.moments.map(function (m, i) {
+      return '<div class="moment' + (m.bad ? " bad" : "") + '">' + t("p", "t", "problem.moments." + i + ".time") + t("p", "", "problem.moments." + i + ".text") + "</div>";
+    }).join("");
+    var apps = s.solution.apps.map(function (a, i) {
+      return '<div class="app">' + t("h3", "", "solution.apps." + i + ".title") + t("p", "", "solution.apps." + i + ".text") + "</div>";
+    }).join("");
+    var steps = s.how.steps.map(function (st, i) {
+      return '<div class="step"><p class="n">' + (i + 1) + "</p>" + t("h3", "", "how.steps." + i + ".title") + t("p", "", "how.steps." + i + ".text") + t("span", "tag", "how.steps." + i + ".tag") + "</div>";
+    }).join("");
+    var WAY_ICONS = ["dine", "bag", "scooter"];
+    var ways = s.ways.cols.map(function (c, i) {
+      var points = c.points.map(function (p, j) { return t("li", "", "ways.cols." + i + ".points." + j); }).join("");
+      return '<div class="way">' + wayIcon(WAY_ICONS[i]) + t("h3", "", "ways.cols." + i + ".title") + "<ul>" + points + "</ul></div>";
+    }).join("");
+    function feats(list, key, icons) {
+      return list.map(function (f, i) {
+        return '<div class="feat">' + icon(icons[i] || "bulb") + "<div>" + t("h3", "", "features." + key + "." + i + ".title") + t("p", "", "features." + key + "." + i + ".text") + "</div></div>";
+      }).join("");
+    }
+    var people = s.team.people.map(function (p, i) {
+      var initial = (String(p.name || "?").trim().charAt(0) || "?").toUpperCase();
+      return '<div class="person"><span class="avatar" aria-hidden="true" style="background:' + AVATAR[i % AVATAR.length] + '">' + esc(initial) + "</span>" + t("h3", "", "team.people." + i + ".name") + t("p", "", "team.people." + i + ".role") + "</div>";
+    }).join("");
+    var demoCta = href
+      ? '<a class="btn dark" href="' + esc(href) + '" target="_blank" rel="noopener" data-k="demo.button">' + esc(s.demo.button) + "</a>"
+      : t("p", "soon", "demo.soon");
+
+    return '<header class="top"><div class="wrap"><a class="brand" href="#top">Scoot<span>Meal</span></a><nav aria-label="Sections"><a href="#problem">The problem</a><a href="#ways">Dine-in &amp; delivery</a><a href="#how">How it works</a><a href="#features">Features</a><a href="#team">Team</a><a href="#demo">Demo</a></nav></div></header>' +
+      '<main id="top">' +
+      '<section class="hero"><div class="wrap hero-grid"><div>' +
+      '<img class="logo reveal" src="logo.png" alt="ScootMeal logo: a nasi lemak parcel riding a red scooter" width="1800" height="800">' +
+      t("h1", "reveal d1", "hero.title") + t("p", "sub reveal d2", "hero.sub") +
+      '<div class="ctas reveal d3"><a class="btn dark" href="#demo" data-k="hero.cta1">' + esc(s.hero.cta1) + '</a><a class="btn ghost" href="#problem" data-k="hero.cta2">' + esc(s.hero.cta2) + "</a></div>" +
+      '</div><div class="phone-col" aria-hidden="true"><div class="phone"><div class="screen">' +
+      '<div class="bell"><svg width="34" height="34" viewBox="0 0 24 24" fill="#2F6F4E"><path d="M12 22a2.5 2.5 0 0 0 2.45-2h-4.9A2.5 2.5 0 0 0 12 22Zm7-6V11a7 7 0 0 0-5.5-6.84V3.5a1.5 1.5 0 0 0-3 0v.66A7 7 0 0 0 5 11v5l-2 2v1h18v-1l-2-2Z"/></svg></div>' +
+      '<p class="ready">Your food is ready!</p><p class="label">Order number</p><p class="num">#SM-10251</p><p class="stall">Ah Seng Noodle House</p><p class="where">Collect at Stall 3 · Canteen A</p><p class="collect">Collected</p><p class="hint">Keeps buzzing until you tap Collected</p>' +
+      "</div></div></div></div></section>" +
+      '<section class="band" id="problem"><div class="wrap">' + t("p", "eyebrow", "problem.eyebrow") + t("h2", "", "problem.title") + t("p", "lead", "problem.lead") +
+      '<div class="timeline">' + moments + '</div><div class="aside-note">' + t("h3", "", "problem.noteTitle") + t("p", "", "problem.noteText") + "</div></div></section>" +
+      '<section class="band solution" id="solution"><div class="wrap">' + t("p", "eyebrow", "solution.eyebrow") + t("h2", "", "solution.title") + t("p", "lead", "solution.lead") + '<div class="apps">' + apps + "</div></div></section>" +
+      '<section class="band" id="ways"><div class="wrap">' + t("p", "eyebrow", "ways.eyebrow") + t("h2", "", "ways.title") + t("p", "lead", "ways.lead") + '<div class="ways">' + ways + "</div></div></section>" +
+      '<section class="band alt" id="how"><div class="wrap">' + t("p", "eyebrow", "how.eyebrow") + t("h2", "", "how.title") + '<div class="steps">' + steps + "</div></div></section>" +
+      '<section class="band" id="features"><div class="wrap">' + t("p", "eyebrow", "features.eyebrow") + t("h2", "", "features.title") +
+      '<div class="feat-cols"><div>' + t("p", "col", "features.studentsLabel") + feats(s.features.students, "students", STUDENT_ICONS) + "</div><div>" + t("p", "col", "features.stallsLabel") + feats(s.features.stalls, "stalls", STALL_ICONS) + "</div></div></div></section>" +
+      '<section class="band alt" id="team"><div class="wrap">' + t("p", "eyebrow", "team.eyebrow") + t("h2", "", "team.title") + t("p", "lead", "team.lead") + '<div class="team">' + people + "</div>" + t("p", "credits", "team.credits") + "</div></section>" +
+      '<section class="band demo" id="demo"><div class="wrap demo-row"><div>' + t("p", "eyebrow", "demo.eyebrow") + t("h2", "", "demo.title") + t("p", "lead", "demo.lead") + '</div><div class="ctas">' + demoCta + "</div></div></section>" +
+      "</main>" +
+      '<footer><div class="wrap">' + t("p", "", "footer.left") + t("p", "", "footer.right") + "</div></footer>";
+  }
+
+  var app = document.getElementById("app");
+  app.innerHTML = render();
+
+  // ---------- saving: rebuild the whole page from its source and the edited words ----------
+  var RESET = ":root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,-apple-system,Segoe UI,sans-serif}img{max-width:100%}[hidden]{display:none!important}";
+  function buildDocument() {
+    var css = document.getElementById("site-style").textContent;
+    var js = document.getElementById("site-main").textContent;
+    var json = JSON.stringify(state).replace(/</g, "\\u003c");
+    var close = "</" + "script>";
+    return "<!doctype html><html><head><meta charset=utf8><meta name=viewport content=\"width=device-width,initial-scale=1,viewport-fit=cover\"><style>" + RESET + "</style></head><body>" +
+      "<title>ScootMeal</title>\n<meta name=\"claude:viewport-fit-sides\" content=\"cover\">\n" +
+      "<link rel=\"preconnect\" href=\"https://fonts.googleapis.com\">\n<link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin>\n" +
+      "<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Inter:wght@400;500;600&display=swap\">\n" +
+      "<style id=\"site-style\">" + css + "</style>\n\n<div id=\"app\"></div>\n\n" +
+      "<script type=\"application/json\" id=\"site-content\">" + json + close + "\n\n" +
+      "<script id=\"site-main\">" + js + close + "\n</body></html>";
+  }
+
+  var editing = false, bar = null, fab = null, before = "";
+
+  function enterEdit() {
+    editing = true;
+    before = JSON.stringify(state);
+    document.body.classList.add("editing");
+    app.querySelectorAll("[data-k]").forEach(function (el) {
+      el.setAttribute("contenteditable", "plaintext-only");
+      if (el.contentEditable !== "plaintext-only") el.setAttribute("contenteditable", "true");
+      el.setAttribute("spellcheck", "true");
+    });
+    fab.hidden = true;
+    bar = document.createElement("div");
+    bar.className = "edit-bar";
+    bar.innerHTML = '<div class="wrap"><p class="hint">Click any outlined text to change it. Links don’t open while you edit.</p>' +
+      '<label for="demo-url">Demo link <input id="demo-url" type="url" inputmode="url" placeholder="https://… (video or live demo)" value="' + esc(state.demoUrl || "") + '"></label>' +
+      '<button class="btn save" id="save-edits" type="button">Save changes</button><button class="btn cancel" id="cancel-edits" type="button">Cancel</button>' +
+      '<p class="edit-msg" id="edit-msg" role="status"></p></div>';
+    document.body.appendChild(bar);
+    bar.querySelector("#save-edits").addEventListener("click", save);
+    bar.querySelector("#cancel-edits").addEventListener("click", function () { exitEdit(true); });
+  }
+
+  function exitEdit(discard) {
+    editing = false;
+    if (discard) state = JSON.parse(before);
+    document.body.classList.remove("editing");
+    if (bar) { bar.remove(); bar = null; }
+    app.innerHTML = render();
+    if (fab) fab.hidden = false;
+  }
+
+  function msg(text) { var m = document.getElementById("edit-msg"); if (m) m.textContent = text; }
+
+  function collect() {
+    app.querySelectorAll("[data-k]").forEach(function (el) {
+      var v = el.textContent.replace(/\s+/g, " ").trim();
+      set(el.getAttribute("data-k"), v);
+    });
+    var u = document.getElementById("demo-url").value.trim();
+    if (u && !/^https:\/\/[^\s]+$/.test(u)) return "The demo link needs to start with https://";
+    state.demoUrl = u;
+    return "";
+  }
+
+  var artifactApi = null, tried = false;
+  function save() {
+    var problem = collect();
+    if (problem) { msg(problem); return; }
+    if (JSON.stringify(state) === before) { exitEdit(false); return; }
+    var btn = document.getElementById("save-edits");
+    btn.disabled = true; btn.textContent = "Saving…";
+    try { sessionStorage.setItem("scootmeal-unsaved", JSON.stringify(state)); } catch (e) {}
+    artifactApi.publish(buildDocument()).then(function () {
+      try { sessionStorage.removeItem("scootmeal-unsaved"); } catch (e) {}
+      msg("Saved. The page is reloading with your changes.");
+    }).catch(function (err) {
+      var code = err && err.code;
+      btn.disabled = false; btn.textContent = "Save changes";
+      if (code === "conflict") { msg("Someone else saved first. The page is reloading with their version; your edits are kept in this tab, so open Edit text again."); return; }
+      if (code === "not_writer" || code === "not_granted" || code === "capability_disabled" || code === "consent_required" || code === "not_declared") {
+        msg("This view is read-only, so changes can’t be saved here."); if (fab) fab.remove(); fab = null; return;
+      }
+      if (code === "rate_limited") { msg("Saved too often. Wait a minute, then press Save again."); return; }
+      if (code === "too_large" || code === "invalid_content") { msg("The page couldn’t be saved (" + code + "). Undo the last change and try again."); return; }
+      if (!tried) { tried = true; msg("Saving didn’t go through. Trying once more…"); setTimeout(save, 1200 + Math.random() * 800); return; }
+      msg("Saving didn’t go through. Check your connection and press Save again.");
+    });
+  }
+
+  // Keep typing safe while editing: plain text only, Enter ends a line, links stay put.
+  app.addEventListener("click", function (e) { if (editing && e.target.closest("a")) e.preventDefault(); });
+  app.addEventListener("keydown", function (e) { if (editing && e.key === "Enter" && e.target.closest("[data-k]")) { e.preventDefault(); e.target.blur(); } });
+  app.addEventListener("paste", function (e) {
+    if (!editing || !e.target.closest("[data-k]")) return;
+    e.preventDefault();
+    var text = (e.clipboardData || window.clipboardData).getData("text").replace(/\s+/g, " ");
+    document.execCommand("insertText", false, text);
+  });
+
+  // Only people who can publish this page get the Edit button.
+  if (window.claude && typeof window.claude.use === "function") {
+    Promise.all([window.claude.use("artifact"), window.claude.use("user")]).then(function (r) {
+      artifactApi = r[0];
+      var user = r[1];
+      if (!artifactApi || !user) return null;
+      return user.canEdit().then(function (ok) {
+        if (!ok) return;
+        try {
+          var pending = sessionStorage.getItem("scootmeal-unsaved");
+          if (pending) { state = JSON.parse(pending); sessionStorage.removeItem("scootmeal-unsaved"); app.innerHTML = render(); }
+        } catch (e) {}
+        fab = document.createElement("button");
+        fab.className = "btn edit-fab";
+        fab.type = "button";
+        fab.textContent = "Edit text";
+        fab.addEventListener("click", enterEdit);
+        document.body.appendChild(fab);
+      });
+    }).catch(function () {});
+  }
+})();
+</script>
+
+</body></html>
