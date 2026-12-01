@@ -9,7 +9,9 @@
 //   fields: kind = ssm_certificate | halal_certificate | logo | cover | menu_photo
 //           index = 0..n (menu_photo only), file = the JPG / PNG / PDF (max 2 MB)
 //   reply:  { url }  (public link for photos; private storage for certificates)
+import { Platform } from "react-native";
 import { API_URL } from "../../../shared/config";
+import { uploadOnPhone } from "../../../shared/api/client";
 import type { PickedFile, ShopApplication } from "./types";
 
 export const UPLOAD_PATH = "/merchant/uploads";
@@ -37,7 +39,10 @@ export async function uploadSignupFiles(token: string, a: ShopApplication): Prom
     // Web gives a real File; on phones React Native accepts { uri, name, type }.
     form.append("file", (job.file.file ?? { uri: job.file.uri, name: job.file.name, type: job.file.mimeType }) as any);
     try {
-      const res = await fetch(`${API_URL}/api${UPLOAD_PATH}`, { method: "POST", headers: { Authorization: `Bearer ${token}` }, body: form });
+      const url = `${API_URL}/api${UPLOAD_PATH}`;
+      const headers = { Authorization: `Bearer ${token}` };
+      // Phones go through uploadOnPhone: Expo's fetch cannot send a { uri, name, type } file.
+      const { res } = Platform.OS === "web" ? { res: await fetch(url, { method: "POST", headers, body: form }) } : await uploadOnPhone("POST", url, headers, form);
       if (res.status === 404) return { uploaded, skipped: true, failed };
       if (res.ok) uploaded++;
       else failed++;
