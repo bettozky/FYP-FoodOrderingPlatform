@@ -58,8 +58,12 @@ export default function DishDetailScreen({ route }: any) {
   const [justAdded, setJustAdded] = useState(false);
   const btnScale = useRef(new Animated.Value(1)).current;
   const { diet } = useDiet(); // Sprint 3 diet profile
+  const { width } = useWindowDimensions();
   // Narrow phones (under 360pt): the stepper leaves less room, so the button says "Add" instead of "Add to cart".
-  const compact = useWindowDimensions().width < 360;
+  const compact = width < 360;
+  // On phones the photo is as wide as the screen. On a big web window it stops at 525 x 420 and sits in the
+  // middle of a soft band, so the whole photo shows at a normal size instead of filling the page.
+  const pictureWidth = Math.min(width, 525);
 
   useEffect(() => {
     api<{ dishes: Dish[] }>("GET", "/dishes")
@@ -148,8 +152,8 @@ export default function DishDetailScreen({ route }: any) {
       </View>
 
       <ScrollView contentContainerStyle={{ paddingBottom: 120 + insets.bottom }}>
-        <FadeInView distance={0} duration={280}>
-          <DishImage image={dish.image} shape="hero" label={dish.name} overlay={dish.soldOut ? t("dish.soldOut") : undefined} style={styles.picture} />
+        <FadeInView distance={0} duration={280} style={styles.pictureBand}>
+          <DishImage image={dish.image} shape="hero" label={dish.name} overlay={dish.soldOut ? t("dish.soldOut") : undefined} style={{ ...styles.picture, width: pictureWidth }} />
         </FadeInView>
 
         <View style={styles.body}>
@@ -279,7 +283,8 @@ const styles = StyleSheet.create({
   headerRight: { flexDirection: "row", gap: spacing.sm },
   cartBadge: { position: "absolute", top: -4, right: -4, minWidth: 20, height: 20, borderRadius: 10, paddingHorizontal: 5, backgroundColor: colors.turmeric, alignItems: "center", justifyContent: "center", borderWidth: 2, borderColor: colors.paper },
   cartBadgeText: { ...font.displayBold, fontSize: 11, color: colors.ink },
-  picture: { width: "100%", aspectRatio: 1.25 },
+  pictureBand: { backgroundColor: colors.paperDim, alignItems: "center" },
+  picture: { aspectRatio: 1.25 },
   body: { paddingHorizontal: layout.gutter, paddingTop: spacing.xl },
   stallLink: { flexDirection: "row", alignItems: "center", gap: 2, alignSelf: "flex-start", marginTop: spacing.xs, minHeight: 28 },
   stallLinkText: { ...font.displayBold, fontSize: 15, color: colors.amberText },

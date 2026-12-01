@@ -1,5 +1,10 @@
 import React from "react";
+import { Platform } from "react-native";
 import Svg, { Circle, Ellipse, Path, Rect } from "react-native-svg";
+
+// Hide the drawing from screen readers on phones. Not on web: there react-native-svg would write
+// accessible="false" into the page, which browsers do not understand (React warns about it).
+const HIDDEN_FROM_SCREEN_READERS = Platform.OS === "web" ? {} : { accessible: false };
 
 // Cute flat food icons for the Home category panel (hand-drawn in a 48 x 48 box, no glow, no tile behind them).
 // To add a category icon: add a name to IconKind, draw it in `art`, and map a category label to it in lookFor (CategoryGrid.tsx).
@@ -18,7 +23,7 @@ function art(kind: IconKind): React.ReactNode {
     case "halal":
       return (
         <>
-      <Circle cx="24" cy="24" r="20" fill="#2FB36D" /><Circle cx="24" cy="24" r="17" fill="none" stroke="#FFFFFF" strokeOpacity=".35" strokeWidth="1.500" strokeDasharray="2 3" /><Circle cx="21" cy="25" r="9.500" fill="#FFFFFF" /><Circle cx="25" cy="23" r="8.500" fill="#2FB36D" /><Path d="M32 12l1.400 3 3.300.3-2.500 2.200.8 3.200-3-1.800-3 1.800.8-3.200-2.500-2.200 3.300-.3z" fill="#FFE066" /><Ellipse cx="15" cy="13" rx="6" ry="3" rotation={-35} origin="15, 13" fill="#FFFFFF" opacity=".3" />
+      <Circle cx="24" cy="24" r="20" fill="#2FB36D" /><Circle cx="24" cy="24" r="17" fill="none" stroke="#FFFFFF" strokeOpacity=".35" strokeWidth="1.500" strokeDasharray="2 3" /><Circle cx="21" cy="25" r="9.500" fill="#FFFFFF" /><Circle cx="25" cy="23" r="8.500" fill="#2FB36D" /><Path d="M32 12l1.400 3 3.300.3-2.500 2.200.8 3.200-3-1.800-3 1.800.8-3.200-2.500-2.200 3.300-.3z" fill="#FFE066" /><Ellipse cx="15" cy="13" rx="6" ry="3" transform="rotate(-35 15 13)" fill="#FFFFFF" opacity=".3" />
         </>
       );
     case "buffet":
@@ -30,7 +35,7 @@ function art(kind: IconKind): React.ReactNode {
     case "western":
       return (
         <>
-      <Path d="M6 24c0-9 7-15 18-15s18 6 18 15v2H6z" fill="#F0B35A" /><Ellipse cx="17" cy="16" rx="2.300" ry="1.200" fill="#FFF3D0" rotation={-20} origin="17, 16" /><Ellipse cx="25" cy="13" rx="2.300" ry="1.200" fill="#FFF3D0" /><Ellipse cx="32" cy="17" rx="2.300" ry="1.200" fill="#FFF3D0" rotation={20} origin="32, 17" /><Path d="M5 27c3 3 6-3 9 0s6-3 9 0 6-3 9 0 6-3 9 0" stroke="#6CCB5F" strokeWidth="4" fill="none" strokeLinecap="round" /><Path d="M7 31h34l-3.500 5-4-3-5 4-5-4-5 3-4-3z" fill="#FFD23F" /><Rect x="5" y="32" width="38" height="6" rx="3" fill="#7A4A2A" /><Path d="M7 39h34v1a6 6 0 0 1-6 6H13a6 6 0 0 1-6-6z" fill="#E9A648" />
+      <Path d="M6 24c0-9 7-15 18-15s18 6 18 15v2H6z" fill="#F0B35A" /><Ellipse cx="17" cy="16" rx="2.300" ry="1.200" fill="#FFF3D0" transform="rotate(-20 17 16)" /><Ellipse cx="25" cy="13" rx="2.300" ry="1.200" fill="#FFF3D0" /><Ellipse cx="32" cy="17" rx="2.300" ry="1.200" fill="#FFF3D0" transform="rotate(20 32 17)" /><Path d="M5 27c3 3 6-3 9 0s6-3 9 0 6-3 9 0 6-3 9 0" stroke="#6CCB5F" strokeWidth="4" fill="none" strokeLinecap="round" /><Path d="M7 31h34l-3.500 5-4-3-5 4-5-4-5 3-4-3z" fill="#FFD23F" /><Rect x="5" y="32" width="38" height="6" rx="3" fill="#7A4A2A" /><Path d="M7 39h34v1a6 6 0 0 1-6 6H13a6 6 0 0 1-6-6z" fill="#E9A648" />
         </>
       );
     case "luxury":
@@ -60,7 +65,7 @@ function art(kind: IconKind): React.ReactNode {
     case "chicken":
       return (
         <>
-      <Path d="M20 30l-9 10" stroke="#FFF4DC" strokeWidth="5.500" strokeLinecap="round" /><Circle cx="8.500" cy="39.500" r="3.400" fill="#FFF4DC" /><Circle cx="12" cy="43.500" r="3.400" fill="#FFF4DC" /><Ellipse cx="29" cy="19" rx="15" ry="12.500" rotation={38} origin="29, 19" fill="#E59A3C" /><Path d="M21 12a9 6.500 0 0 1 9-4" stroke="#FFD58A" strokeWidth="3.200" strokeLinecap="round" fill="none" /><Circle cx="33" cy="23" r="1.300" fill="#C97A22" /><Circle cx="28" cy="27" r="1.300" fill="#C97A22" /><Circle cx="37" cy="16" r="1.300" fill="#C97A22" />
+      <Path d="M20 30l-9 10" stroke="#FFF4DC" strokeWidth="5.500" strokeLinecap="round" /><Circle cx="8.500" cy="39.500" r="3.400" fill="#FFF4DC" /><Circle cx="12" cy="43.500" r="3.400" fill="#FFF4DC" /><Ellipse cx="29" cy="19" rx="15" ry="12.500" transform="rotate(38 29 19)" fill="#E59A3C" /><Path d="M21 12a9 6.500 0 0 1 9-4" stroke="#FFD58A" strokeWidth="3.200" strokeLinecap="round" fill="none" /><Circle cx="33" cy="23" r="1.300" fill="#C97A22" /><Circle cx="28" cy="27" r="1.300" fill="#C97A22" /><Circle cx="37" cy="16" r="1.300" fill="#C97A22" />
         </>
       );
     case "snacks":
@@ -130,7 +135,7 @@ function art(kind: IconKind): React.ReactNode {
 
 export default function CuteIcon({ kind, size = 56 }: { kind: IconKind; size?: number }) {
   return (
-    <Svg width={size} height={size} viewBox="0 0 48 48" accessible={false}>
+    <Svg width={size} height={size} viewBox="0 0 48 48" {...HIDDEN_FROM_SCREEN_READERS}>
       {art(kind)}
     </Svg>
   );

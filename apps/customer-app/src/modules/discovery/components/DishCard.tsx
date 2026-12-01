@@ -6,7 +6,7 @@ import { colors, spacing, ui, font } from "../../../shared/theme/theme";
 import DishImage, { softTint } from "../../../shared/components/DishImage";
 import { readyText } from "./ReadyChip";
 import { useFavourites } from "../../favourites/FavouritesContext";
-import PressableScale from "../../../shared/motion/PressableScale";
+import { useReducedMotion } from "../../../shared/motion/useReducedMotion";
 import { dietFit } from "../../diet/diet";
 import { useDiet } from "../../diet/useDiet";
 import { dietWords } from "../../diet/dietWords";
@@ -41,6 +41,14 @@ export default function DishCard({ dish, merchant, onPress, onAdd, variant = "ro
   const unavailable = dish.soldOut || closed;
   const overlay = dish.soldOut ? t("dish.soldOut") : closed ? t("stall.closed") : undefined;
   const btnScale = useRef(new Animated.Value(1)).current;
+  // The whole card shrinks a little while pressed (same spring as PressableScale). The "+" and heart sit ON TOP of
+  // the card, not inside it: on web a button inside another button is not allowed (React warns), and on phones a
+  // button inside an accessible card is hidden from screen readers. Empty spacers keep their place in the layout.
+  const press = useRef(new Animated.Value(1)).current;
+  const reduced = useReducedMotion();
+  const pressTo = (value: number) => () => {
+    if (!reduced) Animated.spring(press, { toValue: value, speed: 40, bounciness: value === 1 ? 10 : 0, useNativeDriver: true }).start();
+  };
   const tint = softTint(merchant?.color);
   // Sprint 3 diet profile: red "Contains Peanuts", or amber "Kitchen uses ..." (ask the stall first).
   const { diet } = useDiet();
@@ -104,56 +112,67 @@ export default function DishCard({ dish, merchant, onPress, onAdd, variant = "ro
 
   if (variant === "grid") {
     return (
-      <PressableScale scaleTo={0.97} onPress={onPress} style={[styles.gridCard, width ? { width } : { flex: 1 }]} accessibilityRole="button" accessibilityLabel={label} testID={`dish-${dish.id}`}>
-        <View style={styles.gridImageWrap}>
-          <DishImage image={dish.image} size={120} tint={tint} overlay={overlay} style={styles.gridImage} />
-          {merchant ? (
-            <View style={styles.rating}>
-              <Ionicons name="star" size={11} color={colors.turmericDeep} />
-              <Text style={styles.ratingText}>{merchant.rating.toFixed(1)}</Text>
-            </View>
-          ) : null}
-          {heart}
-          {dish.dealPercent ? (
-            <View style={styles.dealBadge} testID={`deal-badge-${dish.id}`}>
-              <Text style={styles.dealBadgeText}>-{dish.dealPercent}%</Text>
-            </View>
-          ) : null}
-        </View>
-        <View style={styles.gridInfo}>
-          <Text style={styles.name} numberOfLines={2}>{dish.name}</Text>
-          {dietFlag}
-          {merchant && showMerchant ? (
-            <Text style={styles.meta} numberOfLines={2}>{merchant.name} · {readyText(merchant).toLowerCase()}</Text>
-          ) : null}
-          <View style={styles.bottom}>
-            <Price dish={dish} />
-            {addButton}
+      <Animated.View style={[width ? { width } : { flex: 1 }, { transform: [{ scale: press }] }]}>
+        <Pressable onPress={onPress} onPressIn={pressTo(0.97)} onPressOut={pressTo(1)} style={styles.gridCard} accessibilityRole="button" accessibilityLabel={label} testID={`dish-${dish.id}`}>
+          <View style={styles.gridImageWrap}>
+            <DishImage image={dish.image} size={120} tint={tint} overlay={overlay} style={styles.gridImage} />
+            {merchant ? (
+              <View style={styles.rating}>
+                <Ionicons name="star" size={11} color={colors.turmericDeep} />
+                <Text style={styles.ratingText}>{merchant.rating.toFixed(1)}</Text>
+              </View>
+            ) : null}
+            {dish.dealPercent ? (
+              <View style={styles.dealBadge} testID={`deal-badge-${dish.id}`}>
+                <Text style={styles.dealBadgeText}>-{dish.dealPercent}%</Text>
+              </View>
+            ) : null}
           </View>
-        </View>
-      </PressableScale>
+          <View style={styles.gridInfo}>
+            <Text style={styles.name} numberOfLines={2}>{dish.name}</Text>
+            {dietFlag}
+            {merchant && showMerchant ? (
+              <Text style={styles.meta} numberOfLines={2}>{merchant.name} · {readyText(merchant).toLowerCase()}</Text>
+            ) : null}
+            <View style={styles.bottom}>
+              <Price dish={dish} />
+              {addButton ? <View style={styles.spacer} /> : null}
+            </View>
+          </View>
+        </Pressable>
+        {heart}
+        {addButton ? <View style={styles.gridAdd}>{addButton}</View> : null}
+      </Animated.View>
     );
   }
 
   return (
-    <PressableScale scaleTo={0.98} onPress={onPress} style={styles.rowCard} accessibilityRole="button" accessibilityLabel={label} testID={`dish-${dish.id}`}>
-      <DishImage image={dish.image} size={84} tint={tint} overlay={overlay} />
-      <View style={styles.rowInfo}>
-        <Text style={styles.name} numberOfLines={2}>{dish.name}</Text>
-        {dish.description ? <Text style={styles.desc} numberOfLines={2}>{dish.description}</Text> : null}
-        {dietFlag}
-        {merchant && showMerchant ? (
-          <Text style={styles.meta} numberOfLines={1}>
-            {merchant.name} · {merchant.openNow ? `${merchant.distanceKm} km` : t("stall.opensAt", { time: merchant.hours.open }).toLowerCase()}
-          </Text>
-        ) : null}
-        <View style={{ marginTop: 2 }}><Price dish={dish} /></View>
-      </View>
-      <View style={styles.rowSide}>
-        {heart}
-        {addButton}
-      </View>
-    </PressableScale>
+    <Animated.View style={[styles.rowOuter, { transform: [{ scale: press }] }]}>
+      <Pressable onPress={onPress} onPressIn={pressTo(0.98)} onPressOut={pressTo(1)} style={styles.rowCard} accessibilityRole="button" accessibilityLabel={label} testID={`dish-${dish.id}`}>
+        <DishImage image={dish.image} size={84} tint={tint} overlay={overlay} />
+        <View style={styles.rowInfo}>
+          <Text style={styles.name} numberOfLines={2}>{dish.name}</Text>
+          {dish.description ? <Text style={styles.desc} numberOfLines={2}>{dish.description}</Text> : null}
+          {dietFlag}
+          {merchant && showMerchant ? (
+            <Text style={styles.meta} numberOfLines={1}>
+              {merchant.name} · {merchant.openNow ? `${merchant.distanceKm} km` : t("stall.opensAt", { time: merchant.hours.open }).toLowerCase()}
+            </Text>
+          ) : null}
+          <View style={{ marginTop: 2 }}><Price dish={dish} /></View>
+        </View>
+        <View style={styles.rowSide}>
+          {heart ? <View style={styles.spacer} /> : null}
+          {addButton ? <View style={styles.spacer} /> : null}
+        </View>
+      </Pressable>
+      {heart || addButton ? (
+        <View style={styles.rowSideOver}>
+          {heart}
+          {addButton}
+        </View>
+      ) : null}
+    </Animated.View>
   );
 }
 
@@ -172,18 +191,23 @@ export function Price({ dish, large }: { dish: Dish; large?: boolean }) {
 
 const styles = StyleSheet.create({
   // Grid tile: photo bleeds to the card edge on top, text below. No shadow; the hairline border does the work.
-  gridCard: { ...ui.card, overflow: "hidden" },
+  gridCard: { ...ui.card, overflow: "hidden", flexGrow: 1 },
   gridImageWrap: { position: "relative" },
   gridImage: { width: "100%", height: undefined, aspectRatio: 4 / 3, borderRadius: 0 },
   rating: { position: "absolute", top: 8, left: 8, flexDirection: "row", alignItems: "center", gap: 3, backgroundColor: colors.paper, borderRadius: 999, paddingHorizontal: 8, paddingVertical: 3 },
   ratingText: { ...font.displayBold, fontSize: 12, color: colors.ink, fontVariant: ["tabular-nums"] },
-  heartGrid: { ...ui.iconButton, position: "absolute", top: 8, right: 8, width: 32, height: 32, borderRadius: 16 },
+  // The heart and "+" sit on top of the card, so their offsets include the card's 1 px border.
+  heartGrid: { ...ui.iconButton, position: "absolute", top: 9, right: 9, width: 32, height: 32, borderRadius: 16 },
+  gridAdd: { position: "absolute", right: spacing.md + 1, bottom: spacing.md + 1 },
   gridInfo: { padding: spacing.md, paddingTop: 10, gap: 3, flex: 1 },
   bottom: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", marginTop: "auto", paddingTop: spacing.sm },
+  spacer: { width: 32, height: 32 }, // keeps the place of a heart or "+" (both 32 x 32)
 
-  rowCard: { ...ui.card, flexDirection: "row", alignItems: "center", gap: spacing.md, padding: spacing.md, marginBottom: spacing.md },
+  rowOuter: { marginBottom: spacing.md },
+  rowCard: { ...ui.card, flexDirection: "row", alignItems: "center", gap: spacing.md, padding: spacing.md },
   rowInfo: { flex: 1, minWidth: 0, gap: 3 },
   rowSide: { alignItems: "center", justifyContent: "center", gap: spacing.sm },
+  rowSideOver: { position: "absolute", top: 0, bottom: 0, right: spacing.md + 1, alignItems: "center", justifyContent: "center", gap: spacing.sm, pointerEvents: "box-none" },
   heartRow: { width: 32, height: 32, alignItems: "center", justifyContent: "center" },
   // Sprint 3 last-hour deals
   dealBadge: { position: "absolute", left: 8, bottom: 8, backgroundColor: colors.chili, borderRadius: 999, paddingHorizontal: 8, paddingVertical: 3 },
