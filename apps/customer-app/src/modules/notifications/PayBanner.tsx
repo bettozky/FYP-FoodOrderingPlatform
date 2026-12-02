@@ -77,20 +77,24 @@ export default function PayBanner() {
       style={[styles.wrap, { top: insets.top + spacing.sm, transform: [{ translateY: y }] }]}
       {...pan.panHandlers}
     >
-      <Pressable
-        style={styles.card}
-        onPress={() => { if (navRef.isReady()) navRef.navigate("Pay", { orderId: shown.id }); }}
-        accessibilityRole="button"
-        accessibilityLabel={`${t("popups.confirmedNo", { name: shown.merchantName, id: shown.id })}. ${t("pay.payAmount", { amount: rm(shown.total) })}.`}
-        testID="pay-banner"
-      >
-        <View style={styles.icon}><Ionicons name="checkmark" size={18} color={colors.white} /></View>
-        <Body orderId={shown.id} merchant={shown.merchantName} total={shown.total} payBy={shown.payBy} />
-        <View style={styles.cta}><Text style={styles.ctaText}>{t("steps.pay")}</Text></View>
+      {/* The Pay part and the "x" sit side by side, not one inside the other: a button inside a button is invalid on
+          web (React warning) and screen readers on phones can't reach the inner one. */}
+      <View style={styles.card}>
+        <Pressable
+          style={styles.main}
+          onPress={() => { if (navRef.isReady()) navRef.navigate("Pay", { orderId: shown.id }); }}
+          accessibilityRole="button"
+          accessibilityLabel={`${t("popups.confirmedNo", { name: shown.merchantName, id: shown.id })}. ${t("pay.payAmount", { amount: rm(shown.total) })}.`}
+          testID="pay-banner"
+        >
+          <View style={styles.icon}><Ionicons name="checkmark" size={18} color={colors.white} /></View>
+          <Body orderId={shown.id} merchant={shown.merchantName} total={shown.total} payBy={shown.payBy} />
+          <View style={styles.cta}><Text style={styles.ctaText}>{t("steps.pay")}</Text></View>
+        </Pressable>
         <Pressable onPress={hide} hitSlop={10} accessibilityRole="button" accessibilityLabel={t("popups.hideBanner")} testID="pay-banner-hide">
           <Ionicons name="close" size={18} color={colors.stoneSoft} />
         </Pressable>
-      </Pressable>
+      </View>
     </Animated.View>
   );
 }
@@ -98,6 +102,7 @@ export default function PayBanner() {
 const styles = StyleSheet.create({
   wrap: { position: "absolute", left: spacing.md, right: spacing.md, zIndex: 900, elevation: 900 },
   card: { flexDirection: "row", alignItems: "center", gap: spacing.md, backgroundColor: colors.ink, borderRadius: radius.lg, paddingVertical: 10, paddingLeft: 10, paddingRight: 14, ...shadow.sheet },
+  main: { flex: 1, flexDirection: "row", alignItems: "center", gap: spacing.md },
   icon: { width: 34, height: 34, borderRadius: 17, backgroundColor: colors.herb, alignItems: "center", justifyContent: "center" },
   title: { ...font.displayBold, fontSize: 14, color: colors.white },
   sub: { ...font.serif, fontSize: 13, color: colors.stoneSoft },
